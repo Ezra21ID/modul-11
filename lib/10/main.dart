@@ -1,9 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:projek_1/10/view/home.dart';
 import 'package:projek_1/10/view/detail.dart';
 
-void main(){
+void main() {
   runApp(const MyApp());
 }
 
@@ -14,23 +15,20 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarBrightness: Brightness.dark,
+      statusBarIconBrightness: Brightness.dark,
     ));
 
     return MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'Flutter Game Store',
-        initialRoute: '/',
-        routes: {
-          '/': (context) => const Home(),
-          '/detail': (context) {
-            final gameId = ModalRoute
-                .of(context)!
-                .settings
-                .arguments as int;
-            return Detail(gameTerpilih: gameId);
-          }
-        }
+      debugShowCheckedModeBanner: false,
+      title: 'Flutter Game Store',
+      initialRoute: '/',
+      routes: {
+        '/': (context) => const Home(),
+        '/detail': (context) {
+          final gameId = ModalRoute.of(context)!.settings.arguments as int;
+          return Detail(gameTerpilih: gameId);
+        },
+      },
     );
   }
 }

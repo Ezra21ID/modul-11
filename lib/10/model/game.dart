@@ -1,4 +1,6 @@
-class Game{
+
+
+class Game {
   final int id;
   final String title;
   final String thumbnail;
@@ -17,27 +19,27 @@ class Game{
     required this.thumbnail,
     required this.shortDescription,
     required this.gameUrl,
-    required this.genre ,
+    required this.genre,
     required this.platform,
     required this.publisher,
     required this.developer,
     required this.releaseDate,
     required this.freetogameProfileUrl,
-});
+  });
 
   factory Game.fromJson(Map<String, dynamic> json) {
     return Game(
-        id: json['id'],
-        title: json['title'],
-        thumbnail: json['thumbnail'],
-        shortDescription: json['short_description'],
-        gameUrl: json['game_url'],
-        genre: json['genre'],
-        platform: json['platform'],
-        publisher: json['publisher'],
-        developer: json['developer'],
-        releaseDate: json['release_date'],
-        freetogameProfileUrl: json['freetogame_profile_url']
+      id: json['id'],
+      title: json['title'],
+      thumbnail: json['thumbnail'],
+      shortDescription: json['short_description'],
+      gameUrl: json['game_url'],
+      genre: json['genre'],
+      platform: json['platform'],
+      publisher: json['publisher'],
+      developer: json['developer'],
+      releaseDate: json['release_date'],
+      freetogameProfileUrl: json['freetogame_profile_url'],
     );
   }
 }

@@ -1,3 +1,4 @@
+
 import 'package:json_annotation/json_annotation.dart';
 
 part 'detailgame.g.dart';
@@ -20,10 +21,8 @@ class MinimumSystemRequirements {
 
   factory MinimumSystemRequirements.fromJson(Map<String, dynamic> json) =>
       _$MinimumSystemRequirementsFromJson(json);
-
   Map<String, dynamic> toJson() => _$MinimumSystemRequirementsToJson(this);
 }
-
 
 @JsonSerializable()
 class Screenshot {
@@ -35,7 +34,6 @@ class Screenshot {
   factory Screenshot.fromJson(Map<String, dynamic> json) =>
       _$ScreenshotFromJson(json);
   Map<String, dynamic> toJson() => _$ScreenshotToJson(this);
-
 }
 
 @JsonSerializable()
@@ -44,16 +42,16 @@ class DetailGame {
   final String title;
   final String thumbnail;
   final String status;
-  final String shortDescription;
+  final String short_description;
   final String description;
-  final String gameUrl;
+  final String game_url;
   final String genre;
   final String platform;
   final String publisher;
   final String developer;
-  final String releaseDate;
-  final String freetogameProfileUrl;
-  final MinimumSystemRequirements minimumSystemRequirements;
+  final String release_date;
+  final String freetogame_profile_url;
+  final MinimumSystemRequirements minimum_system_requirements;
   final List<Screenshot> screenshots;
 
   DetailGame({
@@ -61,16 +59,16 @@ class DetailGame {
     required this.title,
     required this.thumbnail,
     required this.status,
-    required this.shortDescription,
+    required this.short_description,
     required this.description,
-    required this.gameUrl,
+    required this.game_url,
     required this.genre,
     required this.platform,
     required this.publisher,
     required this.developer,
-    required this.releaseDate,
-    required this.freetogameProfileUrl,
-    required this.minimumSystemRequirements,
+    required this.release_date,
+    required this.freetogame_profile_url,
+    required this.minimum_system_requirements,
     required this.screenshots,
   });
 

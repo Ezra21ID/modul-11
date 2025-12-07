@@ -1,21 +1,48 @@
+
+
 import 'package:projek_1/10/model/game.dart';
 import 'package:projek_1/10/viewmodel/fetchgame.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatefulWidget {
-  const Home({Key? key}) : super(key: key);
+  const Home({super.key});
 
   @override
-  State<Home> createState() => _HomeState();
+  State<Home> createState() => HomeState();
 }
 
-class _HomeState extends State<Home> {
+class HomeState extends State<Home> {
   late Future<List<Game>> gameList;
 
   @override
   void initState() {
     super.initState();
+    loadGames();
+  }
+
+  Future<List<Game>> loadGames() async {
     gameList = fetchGames();
+    return gameList;
+  }
+
+  // Fungsi Search Bar
+  Widget _searchBar() {
+    return TextField(
+      cursorColor: Colors.blue,
+      decoration: InputDecoration(
+          fillColor: Colors.blue.shade50,
+          filled: true,
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(20),
+              borderSide: const BorderSide(width: 0, style: BorderStyle.none)),
+          contentPadding:
+          const EdgeInsets.symmetric(vertical: 0, horizontal: 20),
+          prefixIcon: const Icon(Icons.search_outlined,
+              color: Colors.blue, size: 30),
+          hintText: 'Cari game',
+          hintStyle: TextStyle(
+              fontSize: 14, color: Colors.grey.withOpacity(0.7))),
+    );
   }
 
   @override
@@ -27,44 +54,40 @@ class _HomeState extends State<Home> {
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           child: Column(
             children: [
-              _searchBar(),
-              const SizedBox(
-                height: 10,
-              ),
-              Expanded(
-                child: FutureBuilder<List<Game>>(
-                  future: gameList,
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState == ConnectionState.waiting) {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    } else if (snapshot.hasError) {
-                      return Text('Eror: ${snapshot.error}');
-                    } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return const Text('Tidak ada data');
-                    } else {
-                      final games = snapshot.data!.take(25).toList();
-                      return ListView.builder(
+              _searchBar(), // Memanggil fungsi Search Bar
+              const SizedBox(height: 10),
+              FutureBuilder<List<Game>>(
+                future: fetchGames(),
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return const Expanded(
+                        child: Center(child: CircularProgressIndicator()));
+                  } else if (snapshot.hasError) {
+                    return Text('Error: ${snapshot.error}');
+                  } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                    return const Text('Tidak ada data game.');
+                  } else {
+                    final games = snapshot.data!.take(25).toList();
+                    return Expanded(
+                      child: ListView.builder(
                         itemCount: games.length,
                         itemBuilder: (context, index) {
                           final game = games[index];
                           return GestureDetector(
                             onTap: () {
-                              Navigator.pushNamed(context, '/detail',
-                                  arguments: game.id);
+                              Navigator.pushNamed(
+                                context,
+                                '/detail',
+                                arguments: game.id,
+                              );
                             },
-                            child: _listItem(
-                              game.thumbnail,
-                              game.title,
-                              game.genre,
-                            ),
+                            child: listItem(game.thumbnail, game.title, game.genre),
                           );
                         },
-                      );
-                    }
-                  },
-                ),
+                      ),
+                    );
+                  }
+                },
               ),
             ],
           ),
@@ -74,39 +97,8 @@ class _HomeState extends State<Home> {
   }
 }
 
-TextField _searchBar() {
-  return TextField(
-    cursorColor: Colors.blue,
-    decoration: InputDecoration(
-      fillColor: Colors.blue.shade50,
-      filled: true,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(20),
-        borderSide: const BorderSide(
-          width: 0,
-          style: BorderStyle.none,
-        ),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
-      prefixIcon: const Icon(
-        Icons.search_outlined,
-        color: Colors.blue,
-        size: 30,
-      ),
-      hintText: 'Cari game',
-      hintStyle: TextStyle(
-        fontSize: 14,
-        color: Colors.grey.withOpacity(0.7),
-      ),
-    ),
-  );
-}
-
-Card _listItem(
-  String urlCover,
-  String judul,
-  String genre,
-) {
+// Fungsi List Item (di luar class HomeState)
+Card listItem(String urlCover, String judul, String genre) {
   return Card(
     clipBehavior: Clip.antiAlias,
     elevation: 3,
@@ -118,11 +110,7 @@ Card _listItem(
         height: 75,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(8),
-          child: Image.network(
-            urlCover,
-            scale: 3,
-            fit: BoxFit.cover,
-          ),
+          child: Image.network(urlCover, scale: 3, fit: BoxFit.cover),
         ),
       ),
       title: Text(judul),
